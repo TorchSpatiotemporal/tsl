@@ -58,7 +58,7 @@ def diff_conv_gso(
         out.append(adj0 @ out[-1])
 
     if add_backward:
-        out_bwd = DiffConv.gso(adj.t(), k=k, num_nodes=num_nodes, add_backward=False)
+        out_bwd = diff_conv_gso(adj.t(), k=k, num_nodes=num_nodes, add_backward=False)
         return sparse.cat(out + [out_bwd], dim=0)
 
     return sparse.cat(out, dim=0)

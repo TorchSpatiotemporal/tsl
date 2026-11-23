@@ -147,7 +147,7 @@ def prediction_dataframe(y, index, columns=None, aggregate_by='mean'):
         elif aggr_by == 'central':
             dfs.append(preds_by_step.aggregate(lambda x: x.iloc[int(len(x) // 2)]))
         elif aggr_by == 'smooth_central':
-            from scipy.signal import gaussian
+            from scipy.signal.windows import gaussian
 
             dfs.append(
                 preds_by_step.aggregate(
